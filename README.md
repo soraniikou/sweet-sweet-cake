@@ -11,8 +11,3 @@
 アプリ体験
 https://sweet-sweet-cake.vercel.app
 
-<img width="760" height="966" alt="スクリーンショット 2026-03-10 120556" src="https://github.com/user-attachments/assets/386c2337-d85c-41c3-8b53-81cd6f66c32d" />
-
-
-<img width="862" height="886" alt="スクリーンショット 2026-03-10 120643" src="https://github.com/user-attachments/assets/d55ce408-e3cd-4900-9bc9-4be0c85f1e11" />
-<img width="608" height="837" alt="スクリーンショット 2026-03-10 120753" src="https://github.com/user-attachments/assets/436f172b-6ee2-4e3a-bbfa-6c248aa474e8" />
