@@ -13,6 +13,8 @@
 
 ![クマ絹よ](kuma.kinuyo.png)
 
+<img src="kuma.kinuyo28.png" alt="Strawberry Bear" width="100%">
+
 
 ご自由にお使いください
 アプリ体験
