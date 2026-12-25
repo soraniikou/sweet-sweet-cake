@@ -1,12 +1,18 @@
 🍓クマさんが　あなたの思いを受け取る🐻
 
+皆さまは、自分の気持ちを表現することは得意でいらっしゃいましたでしょうか。私は小さい頃から自分の本音を隠してきました。
+
+塾講師になってから30年、多感な年頃の生徒たちからたくさんの思いや悩みを打ち明けられてきました。つらい悩みも、かわいらしい悩みも、言いづらさや表現しづらさがあるからこそ、私に語ってくれたのだと思います。言葉にできない思い、伝えられない思いなど、胸の中にあるたくさんの気持ち。それをほんの少しでも外に出せるように、そんな願いを込めてこのアプリを作りました。
+
+子どもたちのまっすぐな思いが、伝えたい人に届きますように。そして大人も、制約のある日常の中で一瞬だけでも心が解放されますように。
+
 
 ご自由にお使いください
 アプリ体験
 https://sweet-sweet-cake.vercel.app
 
 <img width="760" height="966" alt="スクリーンショット 2026-03-10 120556" src="https://github.com/user-attachments/assets/386c2337-d85c-41c3-8b53-81cd6f66c32d" />
-<img width="664" height="926" alt="スクリーンショット 2026-03-10 120718" src="https://github.com/user-attachments/assets/da7c1315-0266-4476-b534-f007b9f6da43" />
+
 
 <img width="862" height="886" alt="スクリーンショット 2026-03-10 120643" src="https://github.com/user-attachments/assets/d55ce408-e3cd-4900-9bc9-4be0c85f1e11" />
 <img width="608" height="837" alt="スクリーンショット 2026-03-10 120753" src="https://github.com/user-attachments/assets/436f172b-6ee2-4e3a-bbfa-6c248aa474e8" />
