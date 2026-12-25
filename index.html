@@ -1693,7 +1693,6 @@
       <p class="letter-hint">このきもち、どうしますか？</p>
       <div class="letter-actions">
         <button class="action-btn save-btn" onclick="saveLetter()">💾 保存する</button>
-        <button class="action-btn capsule-btn" onclick="saveTimeCapsule()">⏳ 7日後にまた読む</button>
         <button class="action-btn delete-btn" onclick="deleteLetter()">🗑️ 消去する</button>
       </div>
       <button class="letter-close" onclick="closeLetter()">そっと閉じる 🌸</button>
@@ -1719,13 +1718,14 @@
 const messages = [
   "…え、み、見てた？",
   "あ、あの…",
-  "す、すきです…！",
+  "言いたいことがあります",
   "ずっと言えなかったけど…",
   "💌 気持ちを届けてみる？"
 ];
 
 let step = 0;
-let isAnimating = false;
+let lastTapAt = 0;
+let bubbleHideTimer = null;
 
 // 花びらを生成
 function createPetals() {
@@ -1744,8 +1744,9 @@ function createPetals() {
 }
 
 function tapBear() {
-  if (isAnimating) return;
-  isAnimating = true;
+  const now = Date.now();
+  if (now - lastTapAt < 600) return;
+  lastTapAt = now;
 
   const bear = document.getElementById('bear');
   const bubble = document.getElementById('bubble');
@@ -1786,9 +1787,9 @@ function tapBear() {
 
   step = Math.min(step + 1, messages.length - 1);
 
-  setTimeout(() => {
+  if (bubbleHideTimer) clearTimeout(bubbleHideTimer);
+  bubbleHideTimer = setTimeout(() => {
     bubble.classList.remove('show');
-    isAnimating = false;
   }, 2200);
 }
 
@@ -2986,6 +2987,43 @@ function moveBear() {
 })();
 
 createPetals();
+
+function isWideTapBlockedTarget(target) {
+  if (!(target instanceof Element)) return true;
+  const interactive = target.closest('button, input, textarea, select, a, label, [contenteditable="true"]');
+  if (!interactive) return false;
+  const inputSection = document.getElementById('inputSection');
+  if (inputSection && inputSection.contains(interactive) && !inputSection.classList.contains('visible')) {
+    return false;
+  }
+  return true;
+}
+
+function isBlockingOverlayOpen() {
+  const letterOverlay = document.getElementById('letterOverlay');
+  const spinOverlay = document.getElementById('spinOverlay');
+  const savedBox = document.getElementById('savedBox');
+  const capsuleOverlay = document.getElementById('capsuleOverlay');
+  const capsuleOpenModal = document.getElementById('capsuleOpenModal');
+  const courageCheckModal = document.getElementById('courageCheckModal');
+  return (letterOverlay && letterOverlay.classList.contains('open'))
+    || (spinOverlay && spinOverlay.classList.contains('active'))
+    || (savedBox && savedBox.classList.contains('open'))
+    || (capsuleOverlay && capsuleOverlay.classList.contains('open'))
+    || (capsuleOpenModal && capsuleOpenModal.classList.contains('show'))
+    || (courageCheckModal && courageCheckModal.classList.contains('show'));
+}
+
+function onWideAreaTap(e) {
+  if (e.type === 'touchend' && e.changedTouches && e.changedTouches.length !== 1) return;
+  if (isWideTapBlockedTarget(e.target)) return;
+  if (isBlockingOverlayOpen()) return;
+  if (document.getElementById('inputSection').classList.contains('visible')) return;
+  tapBear();
+}
+
+document.addEventListener('touchend', onWideAreaTap, { passive: true });
+document.addEventListener('click', onWideAreaTap);
 </script>
 
 <!-- タイムカプセル封印演出 -->
@@ -3211,7 +3249,7 @@ createPetals();
       <div class="finish-msg-text" id="finishMsgText"></div>
       <div class="finish-label">— きもち、ちゃんと届いたよ 🐻🍓 —</div>
     </div>
-    <button class="finish-close-btn" onclick="closeSpinOverlay()">戻る 🌸</button>
+    <button class="finish-close-btn" onclick="closeSpinOverlay()">← 最初の画面にもどる</button>
   </div>
 
 </div>
