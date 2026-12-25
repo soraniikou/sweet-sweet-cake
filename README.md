@@ -8,7 +8,7 @@
 
 ![クマ](kuma.png)
 
-![クマ絹](kuma.kinu.png)
+
 
 ![クマ絹よ](kuma.kinuyo.png)
 
